@@ -1,0 +1,20 @@
+name: Cache build
+
+on: push
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17 with Maven caching
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: run mvn package
+        run: mvn package -DskipTests
