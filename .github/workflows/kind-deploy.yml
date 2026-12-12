@@ -1,0 +1,17 @@
+name: KindDeploy
+
+on: workflow_dispatch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: create a cluster
+        uses: helm/kind-action@v1
+
+      - name: runs commands  
+        run: |
+          kubectl get nodes
+          kubectl create deployment hello --image=nginx
+          kubectl rollout status deployment/hello
+          kubectl get pods

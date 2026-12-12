@@ -1,0 +1,22 @@
+name: HelmDeploy
+
+on: workflow_dispatch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: create a cluster
+        uses: helm/kind-action@v1
+
+      - name: add the repo
+        run: helm repo add bitnami https://charts.bitnami.com/bitnami
+
+      - name: Install the charts
+        run: helm install my-nginx bitnami/nginx
+
+      - name: Check helm list
+        run: helm list
+      
+      - name: check if installed
+        run: kubectl get pods
