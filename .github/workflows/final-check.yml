@@ -1,0 +1,25 @@
+name: Final Check
+
+on: 
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with: 
+          distribution: temurin
+          java-version: '17'
+
+      - name: print the branch name
+        run: echo "${{ github.ref_name }}"
+
+      - name: Run mvn test, but only on main
+        if: github.ref_name == 'main'
+        run: mvn test
