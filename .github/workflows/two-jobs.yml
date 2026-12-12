@@ -1,0 +1,15 @@
+name: Two jobs
+
+on: workflow_dispatch
+
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job one done"
+
+  second:
+    runs-on: ubuntu-latest
+    needs: first
+    steps:
+      - run: echo "Job two done"
