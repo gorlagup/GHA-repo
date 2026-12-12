@@ -1,0 +1,14 @@
+name: Three commands
+
+
+on: push
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Look around
+        run: |
+          pwd
+          ls
+          date

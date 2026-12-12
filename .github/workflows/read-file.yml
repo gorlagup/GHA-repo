@@ -1,0 +1,15 @@
+name: Read File
+
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out the code
+        uses: actions/checkout@v4
+
+      - run: cat README.md

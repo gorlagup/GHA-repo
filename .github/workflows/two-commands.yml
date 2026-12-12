@@ -1,0 +1,16 @@
+name: Two commands
+
+
+on: workflow_dispatch
+
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show details
+        run: |
+          date
+          whoami
+
+    

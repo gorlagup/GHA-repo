@@ -1,0 +1,14 @@
+name: Two steps
+
+
+on: push
+
+jobs:
+  messages:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: first step done
+        run: echo "First step done"
+
+      - name: Second step done
+        run: echo "Second step done"
