@@ -1,0 +1,14 @@
+name: IFDemo
+
+on: workflow_dispatch
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Always runs
+        run: echo "This runs on every branch"
+        env:
+          BRANCH: ${{ github.ref_name }}
+      - name: Only on main
+        run: echo "This runs only on main"
