@@ -1,8 +1,8 @@
 name: IFDemo
 
 on:
-  push
-  workflow_dispatch
+  push:
+  workflow_dispatch:
 
 jobs:
   show:
