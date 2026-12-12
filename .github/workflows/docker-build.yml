@@ -1,0 +1,19 @@
+name: Docker build
+
+on: 
+  push:
+  workflow_dispatch:
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Build with Docker
+        run: docker build -t my-app:${{ github.sha }} .
+
+      - name: run with docker
+        run: docker run my-app:${{ github.sha }}
